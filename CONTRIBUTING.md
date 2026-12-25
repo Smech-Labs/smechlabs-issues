@@ -1,111 +1,56 @@
 # Contributing to SmechOS
 
-Thanks for looking. SmechOS is an independent Linux distribution built from
-scratch — not a fork of any existing distro — so contributing looks a little
-different from a typical application project. This page explains how.
+SmechOS is a fork of Fedora Rawhide: we rebuild Fedora's source packages with a
+small, documented difference. It is in staging and not ready for daily use.
+SmechOS is not affiliated with or endorsed by Fedora or any other upstream.
 
-**This repository holds issues only.** The build system lives in
-[spk-compile](https://github.com/Smech-Labs/spk-compile); that is where code
-changes go.
+**This repository holds issues only.** Code changes go to these repositories:
 
----
+| What | Where |
+| ---- | ----- |
+| Recipes SmechOS changes or adds | [smechos-rpm-recipes](https://github.com/Smech-Labs/smechos-rpm-recipes) |
+| Unmodified Fedora recipes | [smechos-rpm-recipes-upstream-rebuild](https://github.com/Smech-Labs/smechos-rpm-recipes-upstream-rebuild) |
+| SPK, the package manager | [spk](https://github.com/Smech-Labs/spk) |
 
-## Two ways to help
+The older `spk-compile` from-source build system is archived.
 
-### 1. Test the ISO (no build environment needed)
+## Recipe changes
 
-The most useful thing right now. Boot a release image on real hardware or in
-a VM and report what breaks. You need no toolchain, no source tree, and no
-prior knowledge of the codebase.
-
-Especially valuable:
-
-- **Real hardware.** Almost all testing so far has been under QEMU/KVM.
-  Wi-Fi, GPUs, laptop function keys, suspend/resume, external displays and
-  audio are effectively untested outside a VM.
-- **Boot failures**, with a photo of the screen or serial output.
-- **Missing components.** Several bugs were found simply by opening a menu
-  and noticing something absent.
-
-When reporting, please include: hardware (or VM and its flags), what you
-expected, what happened, and relevant output from
-`journalctl -b | grep -iE 'error|failed|segfault'`.
-
-### 2. Fix a packaging bug (small change, bounded effort)
-
-Many open issues are one line: a package that was never added to a component
-list. Look for the `good first issue` label.
-
-The catch is that verifying such a change normally means rebuilding a
-distribution. It doesn't have to — `build-one.sh` compiles a single package
-against a rootfs you already have:
-
-```bash
-git clone https://github.com/Smech-Labs/spk-compile
-cd spk-compile
-./build-one.sh spectacle 6.7.2 /path/to/rootfs
-```
-
-Requirements: `podman`, `sudo`, ~6 GB free, and an extracted rootfs. Full
-setup instructions, including why builds run in a container, are in the
-[spk-compile README](https://github.com/Smech-Labs/spk-compile#readme).
-
----
-
-## Two things that will save you an afternoon
-
-**KDE ships on two release tracks with different version numbers.** Plasma
-packages (`kwin`, `spectacle`) use versions like `6.7.2`. KDE Gear
-applications (`konsole`, `dolphin`) use versions like `25.08.3` and live
-under a different URL. Guessing wrong gives a 404 that looks like the package
-doesn't exist. Pass `--gear` for Gear packages.
-
-**Test with the right QEMU flags.** Use `-device virtio-vga-gl`, not
-`-device virtio-vga`. Without the `-gl` variant there is no virgl, Mesa falls
-back to llvmpipe, llvmpipe currently segfaults in a loop, and you get a black
-screen that looks like your change broke everything when it didn't. This has
-cost real debugging time; see issue #2.
-
----
+- Open pull requests against the `rolling-testing` branch.
+- Put a package in `smechos-rpm-recipes` only if SmechOS changes or adds it.
+- Keep the difference from Fedora small, explain each patch in its header and
+  update the package's `PROVENANCE` file. The repository README has the layout.
+- A bug that also happens on Fedora belongs upstream too.
 
 ## Filing a good issue
 
-The existing issues are the template. What makes them useful:
+- Paste the actual log line or command output.
+- Give exact steps, including hardware or virtual machine settings.
+- Say what you already ruled out.
 
-- **Evidence over description.** Paste the actual log line or command output.
-- **A reproduction.** Exact steps, including VM flags.
-- **Root cause if you found it** — even "this package isn't in the list in
-  `spk-compile.py`" is enormously helpful.
-- **What you already ruled out.** Saves the next person repeating it.
+Search open issues first.
 
-Please search open issues first; several near-identical packaging gaps are
-already tracked, and issue #14 lists everything currently known to be missing.
-
----
+For a suspected backdoor or other deliberate security problem, do **not** open
+a public issue. Use the
+[private reporting process](https://github.com/Smech-Labs/.github/blob/main/CONTRIBUTING.md).
 
 ## Pull requests
 
-PRs go to [spk-compile](https://github.com/Smech-Labs/spk-compile), not here.
-
 - Reference the issue number.
-- Say how you verified it. "Built with `build-one.sh`, booted, confirmed the
-  journal error is gone" is ideal. If you couldn't verify, say so — an
-  unverified fix is still welcome, just label it honestly.
-- Match the surrounding style. `spk-compile.py` comments explain *why* a
-  workaround exists, often citing the exact error it prevents. Please keep
-  that up; several of those comments have already stopped bugs from
-  being reintroduced.
-
----
+- Say what you tested and how, and what you did not test.
+- Sign off every commit (`git commit -s`), certifying the
+  [Developer Certificate of Origin](https://developercertificate.org/).
+- AI-assisted work is welcome. Disclose it with `Assisted-by: <tool and model>`.
+  Only a person signs off, after reading and understanding the change.
+- Write in US English and credit upstream projects.
 
 ## Privacy and attribution
 
-This project is maintained pseudonymously. Please don't include real names,
-email addresses or other personal information belonging to anyone in issues,
-commits or code. Contributions are attributed by whatever name you commit
-under.
+Don't include real names, email addresses or other personal information
+belonging to anyone else in issues or code. Contributions are attributed by
+whatever name you commit under.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). By contributing you agree your work is
-released under the same terms.
+Your contribution is provided under the license of the repository and of the
+files you change.
