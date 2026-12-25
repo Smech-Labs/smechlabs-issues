@@ -1,38 +1,36 @@
-# smechos-issues
+# smechlabs-issues
 
-Bug tracker and feature request tracker for **Smech Labs**.
+Bug reports and feature requests for **Smech Labs** projects, including SmechOS.
 
-## SmechOS is independent
+## About SmechOS
 
-SmechOS is an independent Linux distribution, built from scratch by
-Smech Labs through the `spk-compile` pipeline — a systemd/glibc base, a
-custom kernel, KDE Plasma as the desktop, and `spk` as its own package
-manager. It is not a fork or derivative of ChromiumOS, Ubuntu, Fedora, or
-any other distribution, and it is not affiliated with, endorsed by, or
-sponsored by any of those projects or their vendors.
+SmechOS is a fork of Fedora Rawhide: we rebuild Fedora's source packages with a
+small, documented difference. It uses KDE Plasma as its desktop and SPK as its
+package manager. It is in staging and not ready for daily use.
 
-This repository exists **only** to track bug reports and feature requests for
-Smech Labs. There is no code, no build tooling, and no documentation here beyond
-this README.
+SmechOS is not affiliated with, endorsed by or sponsored by Fedora, KDE or any
+other upstream project.
 
 ## Where everything else lives
 
-- Build tooling and source: [Smech-Labs/spk-compile](https://github.com/Smech-Labs/spk-compile) (SmechDeploy is EoL, superseded by spk-compile)
-- Binary packages: [Smech-Labs/spk-repo-gun](https://gerrithub.io/) (GerritHub)
-- Build-reference rootfs export: [Smech-Labs/smechdeploy-build-reference](https://github.com/Smech-Labs/smechdeploy-build-reference)
-- Documentation: [docs.smech.xyz](https://docs.smech.xyz)
-- Downloads: [os.smechlabs.org](https://os.smechlabs.org)
+| What | Where |
+| ---- | ----- |
+| Recipes SmechOS changes or adds | [smechos-rpm-recipes](https://github.com/Smech-Labs/smechos-rpm-recipes) |
+| Unmodified Fedora recipes | [smechos-rpm-recipes-upstream-rebuild](https://github.com/Smech-Labs/smechos-rpm-recipes-upstream-rebuild) |
+| SPK, the package manager | [spk](https://github.com/Smech-Labs/spk) |
+
+The older `spk-compile` from-source build system is archived.
 
 ## Reporting a bug or requesting a feature
 
 Open an issue here using one of the provided templates.
 
-For **security vulnerabilities** specifically (a suspected deliberate
-backdoor, an obfuscated change, or similar) — do **not** open a public
-issue. See [CONTRIBUTING.md](https://github.com/Smech-Labs/.github/blob/main/CONTRIBUTING.md)
-for the private reporting process.
+For a suspected backdoor, an obfuscated change or another deliberate security
+problem, do **not** open a public issue. Use the
+[private reporting process](https://github.com/Smech-Labs/.github/blob/main/CONTRIBUTING.md).
 
-## Want to contribute code?
+## Want to contribute?
 
-Issues labeled [`good first issue`](https://github.com/Smech-Labs/smechos-issues/labels/good%20first%20issue)
-are scoped specifically for newcomers — start there.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Issues labeled
+[good first issue](https://github.com/Smech-Labs/smechlabs-issues/labels/good%20first%20issue)
+are a place to start.
